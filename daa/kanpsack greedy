@@ -1,0 +1,22 @@
+
+def knapsack(w, v, capacity):
+    items = sorted(zip(w, v), key=lambda x: x[1]/x[0], reverse=True)
+
+    profit = 0
+
+    for weight, value in items:
+        if capacity >= weight:
+            profit += value
+            capacity -= weight
+        else:
+            profit += value * capacity / weight
+            break
+
+    print("Maximum Profit:", profit)
+
+
+w = [10, 20, 30]
+v = [60, 100, 120]
+capacity = 50
+
+knapsack(w, v, capacity)
