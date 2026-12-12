@@ -1,26 +1,21 @@
 
-class Fibonacci {
+# Recursive function
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n-1) + fib(n-2)
 
-    static int fib(int n) {
-        if (n <= 1)
-            return n;
-        return fib(n-1) + fib(n-2);
-    }
 
-    public static void main(String[] args) {
+n = 6
 
-        int n = 6, a = 0, b = 1;
+# Iterative method
+a, b = 0, 1
+print("Iterative:")
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a+b
 
-        System.out.print("Non-Recursive: ");
-        for (int i = 0; i < n; i++) {
-            System.out.print(a + " ");
-            int c = a + b;
-            a = b;
-            b = c;
-        }
-
-        System.out.print("\nRecursive: ");
-        for (int i = 0; i < n; i++)
-            System.out.print(fib(i) + " ");
-    }
-}
+# Recursive method
+print("\nRecursive:")
+for i in range(n):
+    print(fib(i), end=" ")
