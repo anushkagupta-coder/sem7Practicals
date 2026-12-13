@@ -20,3 +20,4 @@ v = [60, 100, 120]
 capacity = 50
 
 knapsack(w, v, capacity)
+print("time complexity = O(n log n)")
